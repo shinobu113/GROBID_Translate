@@ -1,0 +1,13 @@
+services:
+  grobid:
+    image: grobid/grobid:0.8.2.1-crf
+    ports:
+      - "8070:8070"
+    restart: unless-stopped
+
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    ports:
+      - "5000:5000"
+    command: ["--host", "0.0.0.0", "--port", "5000", "--load-only", "en,ja"]
+    restart: unless-stopped
